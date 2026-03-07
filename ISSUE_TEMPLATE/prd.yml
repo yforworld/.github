@@ -1,0 +1,53 @@
+name: PRD
+description: Product requirement for a feature, fix, chore, or refactor. Write the what — Claude expands the how.
+title: "[PRD] "
+labels: []
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - feature
+        - fix
+        - chore
+        - refactor
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What's wrong or missing?
+      placeholder: |
+        1-3 sentences. E.g.:
+        "Admin users can't export worker data. When a company requests a full data dump for compliance, we have to do it manually via console."
+    validations:
+      required: true
+
+  - type: textarea
+    id: want
+    attributes:
+      label: Want
+      description: What should happen? Bullet points are fine.
+      placeholder: |
+        - Add a "Download CSV" button to admin workers index
+        - Include all worker fields plus role and company
+        - Background job for large exports, email the link when ready
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Anything that must be respected or avoided.
+      placeholder: |
+        E.g.:
+        - Don't change the existing API contract
+        - Must work without JavaScript
+        - Backend only, no frontend changes
+        - Keep it behind a feature flag
+    validations:
+      required: false
