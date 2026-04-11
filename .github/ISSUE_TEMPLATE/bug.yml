@@ -1,0 +1,77 @@
+name: Bug
+description: Report a bug or regression
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tickets are managed via the **yfor.cloud** GitHub project board (https://github.com/orgs/yforworld/projects/1).
+        Bugs without reproduction steps are hard to action — please fill in everything below.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Observed behaviour, including any error messages, stack traces, or screenshots.
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-should-happen
+    attributes:
+      label: What should happen
+      description: Expected behaviour.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Steps to reproduce, ideally minimal. If it's a flake, say so.
+      placeholder: |
+        1. Sign in as `acme-apprentice` persona
+        2. Navigate to `/me/skills`
+        3. Observe...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Where you saw this — browser, OS, deployment (dev/staging/prod), persona, data state.
+      placeholder: |
+        - Browser: Chrome 140 desktop
+        - Backend: develop @ 8b561ca
+        - Persona: acme-apprentice with seeded data
+
+  - type: textarea
+    id: engineering-notes
+    attributes:
+      label: Engineering notes
+      description: Suspected root cause, file paths, related code, anything you've already ruled out.
+
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Tier (severity)
+      description: |
+        - **tier-1**: blocks core flow, demo-killing, affects most users
+        - **tier-2**: meaningful UX/correctness issue, affects a workflow
+        - **tier-3**: cosmetic, edge case, polish
+      options:
+        - tier-1
+        - tier-2
+        - tier-3
+    validations:
+      required: true
+
+  - type: textarea
+    id: origin
+    attributes:
+      label: Origin
+      description: Which session, audit run, or report produced this bug.
+    validations:
+      required: true
