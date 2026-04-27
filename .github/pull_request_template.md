@@ -35,8 +35,26 @@ Reference: yforworld/yfor (workspace CLAUDE.md) → "Work Tracking — GitHub Pr
 
 Closes #
 
-## Out of scope
+## Follow-ups
 
-<!-- What this PR explicitly does NOT cover. Prevents scope creep in review. -->
+<!--
+Two sub-sections, both required if the parent feature has any nearby work that wasn't done in this PR.
 
+THE RULE: every bullet here either links a filed issue ("- X — #1234") or
+documents an explicit non-feature decision with the reason ("- X — won't do
+because Y"). "X is its own ticket" is NOT a ticket. File the issue before you
+push the PR; if you can't categorise a bullet into one of these two buckets,
+the PR description isn't ready.
+
+If the PR has no nearby unbuilt work, delete this whole section.
+-->
+
+**Filed:**
+
+<!-- Each bullet links a filed issue. Format: "- X — #1234" -->
+-
+
+**Decided not to do:**
+
+<!-- Each bullet states the reason. Format: "- X — won't do because Y" -->
 -
