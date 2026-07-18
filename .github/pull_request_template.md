@@ -21,19 +21,24 @@
 ## Linked ticket
 
 <!--
-IMPORTANT — GitHub auto-close magic syntax requirements (this is the most common workflow failure mode):
+Use a NON-closing `Refs #N` reference — NOT `Closes #N`.
 
-- Use bare `Closes #N` on its own line below.
-- NOT `**Closes #N**` (markdown formatting breaks GitHub's parser).
-- NOT "this fixes #N" or other prose.
-- For multi-issue PRs, use one `Closes #N` line per issue.
-- For cross-repo, use `owner/repo#N` AND verify the bot has write access — auto-close cross-repo often fails even with magic syntax, so manually close the issue if needed.
-- After merging, verify the issue actually closed. If it didn't: gh issue close N --reason completed --comment "Fixed by #PR".
+Why: a merged ticket must land in the **In QA** column (open) for acceptance
+testing, then close to Done only after QA passes. GitHub's `Closes #N` auto-close
+fires on merge and sends the issue straight to Done, SKIPPING the QA gate. The
+board's `auto-move-inqa` automation moves a `Refs #N` ticket to In QA on merge.
 
-Reference: yforworld/yfor (workspace CLAUDE.md) → "Work Tracking — GitHub Project Board" section.
+- Use bare `Refs #N` on its own line below (one per issue for multi-issue PRs).
+- **Cross-repo: you MUST use `Refs owner/repo#N`** (e.g. `Refs yforworld/yfor-backend#123`).
+  A bare `Refs #N` resolves within THIS repo and silently skips the real cross-repo
+  ticket — it will never move. (This exact trap stranded a ticket; the automation
+  now emits a warning, but the fix is to write the qualified ref.)
+- Do NOT use `Closes #N` / `Fixes #N` — they auto-close to Done and skip In QA.
+
+Reference: yforworld/yfor (workspace CLAUDE.md) → "Work Tracking — GitHub Project Board".
 -->
 
-Closes #
+Refs #
 
 ## Follow-ups
 
